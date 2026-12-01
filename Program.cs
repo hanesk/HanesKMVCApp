@@ -20,6 +20,9 @@ namespace HanesKMVCApp
             builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
                 .AddEntityFrameworkStores<ApplicationDbContext>();
 
+            builder.Services.AddDbContext<MagazinesContext>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
             builder.Services.AddDbContext<MembersContext>(options =>
                 options.UseSqlServer(connectionString));
             builder.Services.AddControllersWithViews();
