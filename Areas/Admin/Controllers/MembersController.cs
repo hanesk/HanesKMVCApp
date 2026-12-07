@@ -16,9 +16,45 @@ namespace HanesKMVCApp.Areas.Admin.Controllers
         }
 
         // GET: MEMBERSS
-        public async Task<IActionResult> Index()
+        /*public async Task<IActionResult> Index()
         {
             return View(await _context.Membership.ToListAsync());
+        }*/
+
+        public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int? pageNumber)
+        {
+            ViewData["CurrentSort"] = sortOrder;
+            ViewData["NameSortParm"] = String.IsNullOrEmpty(sortOrder) ? "name_desc" : "";
+
+            if (searchString != null)
+            {
+                pageNumber = 1;
+            }
+            else
+            {
+                searchString = currentFilter;
+            }
+            ViewData["CurrentFilter"] = searchString;
+
+            var members = from m in _context.Membership
+                        select m;
+
+            if (!String.IsNullOrEmpty(searchString))
+            {
+                members = members.Where(m => m.LastName.Contains(searchString) || m.FirstName.Contains(searchString));
+            }
+
+            switch (sortOrder)
+            {
+                case "name_desc":
+                    members = members.OrderByDescending(m => m.LastName);
+                    break;
+                default:
+                    members = members.OrderBy(m => m.LastName);
+                    break;
+            }
+            int pageSize = 3;
+            return View(await Pagination<Members>.CreateAsync(members.AsNoTracking(), pageNumber ?? 1, pageSize));
         }
 
         // GET: MEMBERSS/Details/5

@@ -1,4 +1,5 @@
-@model IEnumerable<HanesKMVCApp.Models.Members>
+@using HanesKMVCApp.Models;
+@model Pagination<HanesKMVCApp.Models.Members>
 
 @{
     ViewData["Title"] = "Index";
@@ -9,35 +10,48 @@
 <p>
     <a asp-action="Create">Create New</a>
 </p>
+
+<form asp-action="Index" method="get">
+    <div class="form-actions no-color">
+        <p>
+        Find a subscriber by name: <input type="text" name="searchString" value="@ViewData["currentFilter"]" />
+        <input type="submit" value="Search" class="btn btn-default" /> | 
+        <a asp-action="Index">Back to Full List</a>
+        </p>
+    </div>
+</form>
+
 <table class="table">
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.FirstName)
+                @Html.DisplayName("First Name")
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.LastName)
+                <a asp-action="Index" asp-route-sortOrder="@ViewData["NameSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">
+                    Last Name
+                </a>
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.GenderIdentity)
+                @Html.DisplayName("Gender Identity")
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Address)
+                @Html.DisplayName("Address")
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.City)
+                @Html.DisplayName("City")
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.State)
+                @Html.DisplayName("State")
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Zip)
+                @Html.DisplayName("Zip")
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Email)
+                @Html.DisplayName("Email")
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Cell)
+                @Html.DisplayName("Cell")
             </th>
             <th></th>
         </tr>
@@ -81,3 +95,14 @@
 }
     </tbody>
 </table>
+@{
+    var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+    var nextDisabled = !Model.HasNextPage ? "disabled" : "";
+}
+
+<a asp-action="Index" asp-route-sortOrder="@ViewData["CurrentSort"]" asp-route-pageNumber="@(Model.PageIndex - 1)" asp-route-currentFlter="@ViewData["CurrentFilter"]" class="btn btn-default @prevDisabled">
+    Previous
+</a>
+<a asp-action="Index" asp-route-sortOrder="@ViewData["CurrentSort"]" asp-route-pageNumber="@(Model.PageIndex + 1)" asp-route-currentFlter="@ViewData["CurrentFilter"]" class="btn btn-default @prevDisabled">
+    Next
+</a>
