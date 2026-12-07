@@ -53,7 +53,7 @@ namespace HanesKMVCApp.Areas.Admin.Controllers
                     members = members.OrderBy(m => m.LastName);
                     break;
             }
-            int pageSize = 3;
+            int pageSize = 5;
             return View(await Pagination<Members>.CreateAsync(members.AsNoTracking(), pageNumber ?? 1, pageSize));
         }
 
