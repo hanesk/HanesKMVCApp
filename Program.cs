@@ -48,6 +48,12 @@ namespace HanesKMVCApp
 
             app.UseAuthorization();
 
+            // map route for Admin area
+            // {area:exists} token tells router to look inside the areas folder
+            app.MapControllerRoute(
+            name: "areas",
+            pattern: "{area:exists}/{controller=AdminHome}/{action=Index}/{id?}");
+
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
