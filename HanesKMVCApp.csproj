@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>aspnet-HanesKMVCApp-099a9792-d696-4c97-97e5-891fd8725b15</UserSecretsId>
+	  <ServerGarbageCollection> false </ServerGarbageCollection>
   </PropertyGroup>
 
   <ItemGroup>
